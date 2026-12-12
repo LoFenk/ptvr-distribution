@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>PeerTubeVR · Download the developer preview</title>
+<style>
+:root{color-scheme:dark;--bg:#101720;--text:#edf4fb;--soft:#b2c4d5;--line:#354350;--mint:#7ee5c9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif}
+main{width:min(92%,1000px);margin:auto;padding:26px 0 48px}
+header,.intro,li,footer{display:flex;align-items:center;justify-content:space-between;gap:20px}
+header{border-bottom:1px solid var(--line);padding-bottom:22px}
+header strong{font-size:21px;letter-spacing:-.04em;display:flex;align-items:center;gap:12px}
+header svg,figure,a{color:var(--mint)}a{ text-underline-offset:4px}
+a:hover{color:#fff}a:focus-visible{outline:3px solid white;outline-offset:4px}
+small,span,p,footer{color:var(--soft)}small,footer{font-size:14px}
+.intro{padding:42px 0 38px}.intro div{max-width:620px}
+h1,h2,h3,p,figure,ul{margin:0}h1{font-size:clamp(40px,5.6vw,68px);line-height:1.03;font-weight:640;letter-spacing:-.052em;text-wrap:balance}
+.intro p{margin-top:20px;font-size:18px;max-width:55ch}
+figure{width:31%;flex:none}figure svg{display:block;width:100%}
+h2{font-size:23px;letter-spacing:-.025em}h3{font-size:19px;min-width:130px}
+ul{padding:0;margin-top:14px;border-top:1px solid var(--line)}li{border-bottom:1px solid var(--line);padding:16px 0}
+li div{display:flex;align-items:baseline;min-width:32%}li small{flex:1}
+.download{background:var(--mint);color:#0c2926;text-decoration:none;border-radius:6px;min-width:185px;
+text-align:center;padding:12px 14px;font-size:15px;font-weight:660;font-variant-numeric:tabular-nums}
+.download:hover{color:#0c2926;background:#a6f9e2}
+aside{padding:32px 0 28px;max-width:78ch}aside p{margin-top:10px}
+footer{flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px}
+@media(max-width:850px){li div{display:block;min-width:158px}}
+@media(max-width:700px){main{width:89%}figure{display:none}header small{max-width:106px;text-align:right}
+.intro{padding:36px 0}.intro p{font-size:16px}
+li{display:grid;grid-template-columns:1fr auto;gap:6px 10px}li div{min-width:0}li small{grid-row:2;grid-column:1/-1}
+.download{min-width:0;padding:12px 10px;font-size:14px}h3{min-width:0}footer{gap:12px 20px}}
+@media(max-width:360px){li{display:flex;flex-direction:column;align-items:start}.download{width:100%}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<strong><svg width="38" height="32" viewBox="0 0 38 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="13" cy="16" r="11"/><circle cx="25" cy="16" r="11"/></svg>PeerTubeVR</strong>
+<small>Developer preview · 0.1.0</small>
+</header>
+<section class="intro">
+<div>
+<h1>Live VR, peer to peer.</h1>
+<p>Broadcast 180° or 360° video, relay it for other viewers, or look around a live feed on your desktop or Quest. The apps connect directly on your test network.</p>
+</div>
+<figure aria-hidden="true">
+<svg viewBox="0 0 330 220" fill="none" stroke="currentColor" stroke-width="1.4">
+<g transform="rotate(-13 165 110)">
+<g stroke-opacity=".38">
+<circle cx="165" cy="110" r="99"/>
+<ellipse cx="165" cy="110" rx="44" ry="99"/>
+<ellipse cx="165" cy="110" rx="81" ry="99"/>
+<path d="M165 11v198M80 59q85 39 170 0M80 161q85 39 170 0M80 59q85-39 170 0M80 161q85-39 170 0"/>
+</g>
+<ellipse cx="165" cy="110" rx="149" ry="33" stroke-width="2"/>
+<ellipse cx="165" cy="110" rx="99" ry="23" stroke-opacity=".5"/>
+<g fill="currentColor"><circle cx="41" cy="92" r="4"/><circle cx="238" cy="139" r="5"/><circle cx="305" cy="98" r="3"/></g>
+</g>
+</svg>
+</figure>
+</section>
+<section>
+<h2>Download a build</h2>
+<ul>
+<!-- downloads -->
+</ul>
+</section>
+<aside>
+<h2>Try it on one computer</h2>
+<p>Install FFmpeg with libx264, then open the desktop app. Choose <strong>Start local node</strong>, then <strong>Try local demo</strong>. Select <strong>Watch live</strong> when the test pattern is ready. Drag in the browser to look around.</p>
+<p>Keep these builds on a trusted test network. Broadcasts are public. Each publisher tracks its own experimental bandwidth credits. They have no monetary value.</p>
+</aside>
+<footer>
+<a href="START-HERE.txt">Setup and CLI guide</a>
+<a href="SHA256SUMS" download>SHA-256 checksums</a>
+<a href="hls.js-NOTICE.txt">hls.js notice</a>
+<a href="Apache-2.0.txt">Apache 2.0 license</a>
+</footer>
+</main>
+</body>
+</html>

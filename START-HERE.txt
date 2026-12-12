@@ -1,0 +1,51 @@
+PeerTubeVR 0.1.0   |   Local developer preview
+
+Use a trusted test network. Streams and metadata are public. Other peers can
+see network addresses. This prototype has no global credit system. Each
+publisher keeps its own test ledger. Test bytes have no monetary value.
+
+DESKTOP
+Extract the package first. Keep the three binaries together. On macOS open
+PeerTubeVR.app. On Windows run ptvr-desktop.exe. On Linux run ./ptvr-desktop
+in the extracted PeerTubeVR directory with an OpenGL display.
+
+Broadcasting and the local demo require FFmpeg on PATH with libx264, AAC,
+lavfi and HLS. On macOS the app also looks in /opt/homebrew/bin and
+/usr/local/bin. Panorama uses a modern browser with WebGL 2 and H.264.
+VLC and FFplay are optional external players.
+
+1. Choose Start local node, then Try local demo on the Watch tab.
+2. Allow about ten seconds for a test pattern and a tone to become available.
+3. Choose Watch live. Drag to look around. Audio starts muted. Choose Stop
+   in the player and End local demo in the desktop app to finish.
+
+For a second machine, start both nodes in network mode on the same trusted
+LAN. Use Broadcast on the first machine, select Test pattern and confirm
+that it will be public. Enable the test credit checkbox before starting the publisher. Look for
+the broadcast on the second machine. If discovery fails, copy a reachable
+network address in Network. Paste it into Peer address on the other device.
+An address starting /ip4/127.0.0.1 only works on the same machine.
+
+The Relay tab sets media bandwidth limits. An enabled relay can stay running
+when you exit the app. Network > Stop node explicitly stops the local node.
+Use Network > Send earnings to another device to move earned bytes at one
+publisher. Check the full destination ID shown on the receiving device.
+The lifetime total is cumulative. Increasing 50 MB to 75 MB sends 25 MB.
+
+CLI
+Run ptvr --help from this directory (./ptvr on Linux, .\ptvr.exe in
+PowerShell). On macOS the CLI is inside PeerTubeVR.app/Contents/MacOS/.
+A headless relay can run with
+  peertubevr-node --init --lan --listen /ip4/0.0.0.0/udp/0/quic-v1
+This listens on all IPv4 interfaces. Use a trusted test network only.
+
+QUEST
+The debug APK targets Quest 3 and 3S. It requires a development headset and
+has not been tested on physical hardware. Start a desktop test broadcast
+in network mode. Launch the viewer on the same LAN and choose a live stream.
+Selection authorizes up to 1 GB of test credit. Back or B stops playback.
+The headset has its own identity. Never copy your desktop secret key to it.
+
+All builds are experimental. The macOS app is ad hoc signed. The Windows
+build is unsigned. No automatic updater, account recovery or hosted service
+is provided. Keep the key, API token and playback URLs private.
