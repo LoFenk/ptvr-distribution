@@ -11,7 +11,7 @@ in the extracted PeerTubeVR directory with an OpenGL display.
 
 Broadcasting and the local demo require FFmpeg on PATH with libx264, AAC,
 lavfi and HLS. On macOS the app also looks in /opt/homebrew/bin and
-/usr/local/bin. Panorama uses a modern browser with WebGL 2 and H.264.
+/usr/local/bin. Use a browser with H.264 playback. Panoramas also need WebGL 2.
 VLC and FFplay are optional external players.
 
 1. Choose Start local node, then Try local demo on the Watch tab.
@@ -19,12 +19,26 @@ VLC and FFplay are optional external players.
 3. Choose Watch live. Drag to look around. Audio starts muted. Choose Stop
    in the player and End local demo in the desktop app to finish.
 
-For a second machine, start both nodes in network mode on the same trusted
-LAN. Use Broadcast on the first machine, select Test pattern and confirm
-that it will be public. Enable the test credit checkbox before starting the publisher. Look for
-the broadcast on the second machine. If discovery fails, copy a reachable
-network address in Network. Paste it into Peer address on the other device.
-An address starting /ip4/127.0.0.1 only works on the same machine.
+TRY THE LAPTOP CAMERAS
+1. Connect each laptop to the same trusted Wi-Fi or Ethernet network. Install
+   FFmpeg on each broadcaster. Open this build on each machine.
+2. Click Set up LAN webcam. If a node is already running, Network > Stop node
+   returns to setup. The preset listens on all IPv4 interfaces, finds peers
+   automatically and offers 1 GB of test credit to each new viewer.
+3. In Broadcast, choose the built-in camera. Keep 2D flat, 1280 wide and
+   3 Mbps. The default title identifies this laptop by part of its wallet ID.
+   Leave Optional mic blank for silent video. Check the public broadcast box
+   and click Go live. Allow local network and camera access if prompted.
+4. In Watch, wait about ten seconds and choose Watch live on another laptop's
+   feed. You can watch one other feed while broadcasting your own. Stop in
+   the player ends viewing. Stop broadcast turns off your own feed.
+
+For a viewer only, choose Discover and accept peers, then Start network node.
+If you see no peers, check for guest Wi-Fi isolation or firewall restrictions.
+In Network copy the broadcaster's Wi-Fi or Ethernet address. Paste it into
+Peer address on the other laptop and click Connect. A /ip4/127.0.0.1 address
+works only on the same machine. If the camera is busy, close other camera apps
+and click Refresh cameras. A 2D Test pattern also works without a camera.
 
 The Relay tab sets media bandwidth limits. An enabled relay can stay running
 when you exit the app. Network > Stop node explicitly stops the local node.
@@ -42,7 +56,7 @@ This listens on all IPv4 interfaces. Use a trusted test network only.
 QUEST
 The debug APK targets Quest 3 and 3S. It requires a development headset and
 has not been tested on physical hardware. Start a desktop test broadcast
-in network mode. Launch the viewer on the same LAN and choose a live stream.
+in network mode or use Set up LAN webcam. Launch the viewer on the same LAN and choose a live stream.
 Selection authorizes up to 1 GB of test credit. Back or B stops playback.
 The headset has its own identity. Never copy your desktop secret key to it.
 

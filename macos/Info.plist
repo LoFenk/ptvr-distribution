@@ -9,7 +9,7 @@
 <key>CFBundleShortVersionString</key><string>0.1.0</string>
 <key>CFBundleVersion</key><string>1</string>
 <key>NSHighResolutionCapable</key><true/>
-<key>NSCameraUsageDescription</key><string>Capture the camera you select to publish live VR video.</string>
+<key>NSCameraUsageDescription</key><string>Capture the camera you select to publish a live 2D or VR feed.</string>
 <key>NSMicrophoneUsageDescription</key><string>Include your selected microphone in the live broadcast.</string>
 <key>NSLocalNetworkUsageDescription</key><string>Find other PeerTubeVR users and exchange live video with them.</string>
 </dict></plist>

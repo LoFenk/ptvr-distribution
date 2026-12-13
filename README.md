@@ -2,9 +2,9 @@
 
 This repo assembles the sibling projects into `../dist/`. The static download page works from disk. It has no remote scripts, fonts, APIs, trackers, or deployment step. The apps continue to work with this folder offline.
 
-## Rebuild on this Mac
+## Rebuild on a prepared Mac
 
-Run `./build-local.sh`. The script uses the existing workspace-local Rust, cargo-zigbuild, Zig, target caches, local Android SDK and an installed Gradle 9.0.0. It builds every target offline, runs the Rust unit tests, assembles and verifies the Quest APK, ad hoc signs the Mac bundle, packages the four outputs and verifies their SHA-256 hashes. It replaces generated output files. If necessary, set `PTVR_GRADLE` to the full path of the installed Gradle executable and `PTVR_JAVA_HOME` to a JDK 17 home.
+Arrange the component directories as shown in the [PeerTubeVR workspace](https://github.com/LoFenk/PeerTubeVR). With the tooling and caches in place, run `./build-local.sh`. The script uses the existing workspace-local Rust, cargo-zigbuild, Zig, target caches, local Android SDK and an installed Gradle 9.0.0. It builds every target offline, runs the Rust unit tests, assembles and verifies the Quest APK, ad hoc signs the Mac bundle, packages the four outputs and verifies their SHA-256 hashes. It replaces generated output files. If necessary, set `PTVR_GRADLE` to the full path of the installed Gradle executable and `PTVR_JAVA_HOME` to a JDK 17 home.
 
 For packaging alone, run `./macos/build.sh`, then `python3 package.py`. Package inputs are as follows.
 
