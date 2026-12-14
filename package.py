@@ -16,8 +16,8 @@ CACHE = ROOT / ".local-tools"
 LINUX = Path(os.getenv("PTVR_LINUX", CACHE / "targets/x86_64-unknown-linux-gnu/release"))
 WINDOWS = Path(os.getenv("PTVR_WINDOWS", CACHE / "wintargets/x86_64-pc-windows-gnu/release"))
 QUEST = ROOT / "ptvr-quest/app/build/outputs/apk/debug/app-debug.apk"
-APP = DIST / "PeerTubeVR.app"
-BINS = ["ptvr-desktop", "ptvr", "peertubevr-node"]
+APP = DIST / "Pepper Tube VR.app"
+BINS = ["ptvr-desktop", "ptvr", "peppertubevr-node"]
 NOTICES = {
     "START-HERE.txt": HERE / "START-HERE.txt",
     "miniaudio-NOTICE.txt": ROOT / "ptvr-desktop/vendor/miniaudio/NOTICE.txt",
@@ -34,10 +34,10 @@ def make_zip(path, entries):
 
 
 def bundle(dest):
-    mac = dest / "PeerTubeVR-macOS-arm64.zip"
-    win = dest / "PeerTubeVR-Windows-x64.zip"
-    linux = dest / "PeerTubeVR-Linux-x64.tar.gz"
-    apk = dest / "PeerTubeVR-Quest-arm64-debug.apk"
+    mac = dest / "PepperTubeVR-macOS-arm64.zip"
+    win = dest / "PepperTubeVR-Windows-x64.zip"
+    linux = dest / "PepperTubeVR-Linux-x64.tar.gz"
+    apk = dest / "PepperTubeVR-Quest-arm64-debug.apk"
     subprocess.run(["codesign", "--verify", "--deep", "--strict", str(APP)], check=True)
     # Never collect unrelated files, profiles or symlinks from the output tree.
     allowed = ["Info.plist","_CodeSignature/CodeResources"] + ["MacOS/"+name for name in BINS]
@@ -51,7 +51,7 @@ def bundle(dest):
     make_zip(win, {**{f"{b}.exe": WINDOWS / f"{b}.exe" for b in BINS}, **NOTICES})
     with tarfile.open(linux, "w:gz", compresslevel=6) as tar:
         for name, src in {**{b: LINUX / b for b in BINS}, **NOTICES}.items():
-            info = tar.gettarinfo(str(src), arcname="PeerTubeVR/" + name)
+            info = tar.gettarinfo(str(src), arcname="PepperTubeVR/" + name)
             info.uid = info.gid = 0
             info.uname = info.gname = ""
             info.mode = 0o755 if name in BINS else 0o644

@@ -4,13 +4,13 @@ This repo assembles the sibling projects into `../dist/`. The static download pa
 
 ## Rebuild on a prepared Mac
 
-Arrange the component directories as shown in the [PeerTubeVR workspace](https://github.com/LoFenk/PeerTubeVR). With the tooling and caches in place, run `./build-local.sh`. The script uses the existing workspace-local Rust, cargo-zigbuild, Zig, target caches, local Android SDK and an installed Gradle 9.0.0. It builds every target offline, runs the Rust unit tests, assembles and verifies the Quest APK, ad hoc signs the Mac bundle, packages the four outputs and verifies their SHA-256 hashes. It replaces generated output files. If necessary, set `PTVR_GRADLE` to the full path of the installed Gradle executable and `PTVR_JAVA_HOME` to a JDK 17 home.
+Arrange the component directories as shown in the [Pepper Tube VR workspace](https://github.com/LoFenk/PepperTubeVR). With the tooling and caches in place, run `./build-local.sh`. The script uses the existing workspace-local Rust, cargo-zigbuild, Zig, target caches, local Android SDK and an installed Gradle 9.0.0. It builds every target offline, runs the Rust unit tests, assembles and verifies the Quest APK, ad hoc signs the Mac bundle, packages the four outputs and verifies their SHA-256 hashes. It replaces generated output files. If necessary, set `PTVR_GRADLE` to the full path of the installed Gradle executable and `PTVR_JAVA_HOME` to a JDK 17 home.
 
 For packaging alone, run `./macos/build.sh`, then `python3 package.py`. Package inputs are as follows.
 
 | Platform | Input |
 | --- | --- |
-| Apple silicon | `../ptvr-node/target/release/{ptvr,peertubevr-node}` and `../ptvr-desktop/target/release/ptvr-desktop` |
+| Apple silicon | `../ptvr-node/target/release/{ptvr,peppertubevr-node}` and `../ptvr-desktop/target/release/ptvr-desktop` |
 | Linux x64 | The same three names under `../.local-tools/targets/x86_64-unknown-linux-gnu/release/` or `PTVR_LINUX` |
 | Windows x64 | The same three names with .exe under `../.local-tools/wintargets/x86_64-pc-windows-gnu/release/` or `PTVR_WINDOWS` |
 | Quest | `../ptvr-quest/app/build/outputs/apk/debug/app-debug.apk` |
@@ -21,7 +21,7 @@ The packaging driver runs on macOS because it verifies the app signature. A new 
 
 - From `dist/`, run `shasum -a 256 -c SHA256SUMS`. The adjacent checksums detect changed files. They provide no independent release authentication.
 - Run `node check-page.cjs` with playwright-core 1.55.0 available and `CHROME_PATH` set to a local browser executable. Set `PTVR_TEST_OUTPUT` to an existing directory for screenshots.
-- `linux-smoke.sh` expects a disposable Linux environment with a writable `/tmp` and the built `ptvr` and `peertubevr-node` binaries in `/payload`. It starts two loopback nodes and checks discovery by explicit address. The test uses its own fixed temporary paths, so run it inside a fresh container.
+- `linux-smoke.sh` expects a disposable Linux environment with a writable `/tmp` and the built `ptvr` and `peppertubevr-node` binaries in `/payload`. It starts two loopback nodes and checks discovery by explicit address. The test uses its own fixed temporary paths, so run it inside a fresh container.
 - [Verification record](VERIFICATION.md) documents coverage and limits.
 
 ## Distribution status

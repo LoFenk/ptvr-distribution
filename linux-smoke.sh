@@ -11,7 +11,7 @@ for n in $(seq 1 80); do test -f "$PTVR_HOME/api.json" && break; sleep 0.2; done
 ptvr wallet nickname "Linux node"
 until grep -q '^Listening on' /tmp/node.log; do kill -0 "$origin"; sleep 0.1; done
 address=$(awk '/^Listening on/{print $3; exit}' /tmp/node.log)
-peertubevr-node --init --home /tmp/relay --peer "$address" >/tmp/relay.log 2>&1 &
+peppertubevr-node --init --home /tmp/relay --peer "$address" >/tmp/relay.log 2>&1 &
 relay=$!
 for n in $(seq 1 80); do
     if ptvr --home /tmp/relay --json status 2>/dev/null | grep -q '"peers":\["'; then

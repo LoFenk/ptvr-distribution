@@ -1,11 +1,12 @@
 # Verification record
 
-**PeerTubeVR 0.1.0 · 13 December 2026 · Local developer preview**
+**Pepper Tube VR 0.1.0 · 13 December 2026 · Local developer preview**
 
 ## Coverage
 
 | Area | Observed result |
 | --- | --- |
+| Pepper Tube VR upgrade | A previous Mac build created a temporary profile. The updated CLI contacted the running node and the renamed relay reopened the same wallet, nickname and credit after restart. A clean installation selected the new default path. The Mac UI displayed the full name at 790 × 580. The Linux CLI and `peppertubevr-node` connected over loopback in an offline container. |
 | Network tab | The Mac test build displayed three connected devices and ran a speed test against one temporary peer. The results fit at 790 × 580. Disconnect cleared the rates and the last test. Reconnecting without a peer showed discovery instructions. The previous and current builds saw each other’s LAN broadcasts and the older device was excluded from speed testing. |
 | Peer speed test | Two Linux containers discovered one another over mDNS and measured upload, download and response time before either started a stream. Local tests covered an absent peer, connection loss, cooldown, mismatched responses and expiration. Metered loopback recorded 250 KB each way per device and left video credit unchanged. A monthly limit below 500 KB at either end prevented the test. These measurements do not establish real Wi-Fi or internet speed. |
 | Rust core | Release unit tests passed. Cases include upgrading the old credit schema, preventing spent earnings from being allocated, scoping later earnings to the original publisher, a simulated stalled camera listing, altered ciphertext, wrong stream, altered signed grant, duplicate and conflicting settlement, overdraft, self-payment, monthly limit, restart persistence, cumulative allocation and attempted over-allocation. |

@@ -1,4 +1,4 @@
-PeerTubeVR 0.1.0   |   Local developer preview
+Pepper Tube VR 0.1.0   |   Local developer preview
 
 Use a trusted test network. Streams and metadata are public. Other peers can
 see network addresses. This prototype has no global credit system. Each
@@ -6,8 +6,12 @@ publisher keeps its own test ledger. Test bytes have no monetary value.
 
 DESKTOP
 Extract the package first. Keep the three binaries together. On macOS open
-PeerTubeVR.app. On Windows run ptvr-desktop.exe. On Linux run ./ptvr-desktop
-in the extracted PeerTubeVR directory with an OpenGL display.
+Pepper Tube VR.app. On Windows run ptvr-desktop.exe. On Linux run ./ptvr-desktop
+in the extracted PepperTubeVR directory with an OpenGL display.
+
+Upgrading keeps your existing wallet and credit. The relay launcher is now
+peppertubevr-node. Update any scripts or services that launch it. The ptvr
+command and PTVR_HOME setting stay the same.
 
 Install FFmpeg on PATH on each computer that plays or broadcasts video.
 On macOS the app also looks in /opt/homebrew/bin and /usr/local/bin.
@@ -67,11 +71,11 @@ restart. Enabling relay keeps the node running after you close the window.
 
 CLI
 Run ptvr --help from this directory (./ptvr on Linux, .\ptvr.exe in
-PowerShell). On macOS the CLI is inside PeerTubeVR.app/Contents/MacOS/.
+PowerShell). On macOS the CLI is inside Pepper Tube VR.app/Contents/MacOS/.
 For a LAN-only selection use
   ptvr watch STREAM_ID --max-spend 0B --yes
 A headless relay can run with
-  peertubevr-node --init --lan --listen /ip4/0.0.0.0/udp/0/quic-v1
+  peppertubevr-node --init --lan --listen /ip4/0.0.0.0/udp/0/quic-v1
 This listens on all IPv4 interfaces. Use a trusted test network only.
 
 QUEST

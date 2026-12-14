@@ -12,7 +12,12 @@ const assert=require("node:assert/strict")
         const remote=[]
         page.on("request", req=>{ if(!req.url().startsWith("file:")) remote.push(req.url()) })
         await page.goto(pathToFileURL(site).href)
+        assert((await page.title()).startsWith("Pepper Tube VR"))
+        assert.equal(await page.locator("header strong").textContent(),"Pepper Tube VR")
         assert.equal(await page.locator("a.download").count(),4)
+        for (const file of await page.locator("a.download").evaluateAll(links => links.map(a => a.getAttribute("href")))) {
+            assert(file.startsWith("PepperTubeVR-"))
+        }
         for(const href of await page.locator("a").evaluateAll(a=>a.map(e=>e.href))){
             const dest=fileURLToPath(href)
             assert.equal(path.dirname(dest),path.dirname(site))
