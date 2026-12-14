@@ -9,46 +9,67 @@ Extract the package first. Keep the three binaries together. On macOS open
 PeerTubeVR.app. On Windows run ptvr-desktop.exe. On Linux run ./ptvr-desktop
 in the extracted PeerTubeVR directory with an OpenGL display.
 
-Broadcasting and the local demo require FFmpeg on PATH with libx264, AAC,
-lavfi and HLS. On macOS the app also looks in /opt/homebrew/bin and
-/usr/local/bin. Use a browser with H.264 playback. Panoramas also need WebGL 2.
-VLC and FFplay are optional external players.
+Install FFmpeg on PATH on each computer that plays or broadcasts video.
+On macOS the app also looks in /opt/homebrew/bin and /usr/local/bin.
+For broadcasting, use FFmpeg with libx264, AAC, lavfi
+and HLS. A relay-only computer can run without FFmpeg.
 
-1. Choose Start local node, then Try local demo on the Watch tab.
-2. Allow about ten seconds for a test pattern and a tone to become available.
-3. Choose Watch live. Drag to look around. Audio starts muted. Choose Stop
-   in the player and End local demo in the desktop app to finish.
+WATCH
+Open the app on a trusted network. It starts discovery on all IPv4 interfaces
+and opens Watch. Allow local network access if prompted. Camera and microphone
+stay off. Each live broadcast shows its title and a recent frame. Find a feed
+with Search and click its picture or title to play in the app. Choose Unmute
+for audio. Drag panoramic video to look around, scroll to zoom or choose
+Recenter. Double-click for fullscreen and press Esc to return. Stop watching
+returns to the list.
 
 TRY THE LAPTOP CAMERAS
-1. Connect each laptop to the same trusted Wi-Fi or Ethernet network. Install
-   FFmpeg on each broadcaster. Open this build on each machine.
-2. Click Set up LAN webcam. If a node is already running, Network > Stop node
-   returns to setup. The preset listens on all IPv4 interfaces, finds peers
-   automatically and offers 1 GB of test credit to each new viewer.
-3. In Broadcast, choose the built-in camera. Keep 2D flat, 1280 wide and
-   3 Mbps. The default title identifies this laptop by part of its wallet ID.
-   Leave Optional mic blank for silent video. Check the public broadcast box
-   and click Go live. Allow local network and camera access if prompted.
-4. In Watch, wait about ten seconds and choose Watch live on another laptop's
-   feed. You can watch one other feed while broadcasting your own. Stop in
-   the player ends viewing. Stop broadcast turns off your own feed.
+1. Install this build and FFmpeg on every laptop. Close older copies and
+   stop older background nodes before upgrading. Use the same Wi-Fi or LAN.
+2. On one laptop, open Broadcast and select a camera or Test pattern.
+   Leave Optional mic blank for silent camera video. Confirm public visibility
+   and click Go live. Allow camera access if prompted. The app detects the
+   camera format. Unidentified feeds default to 2D.
+3. On another laptop, wait a few seconds for the stream to appear in Watch
+   and click its thumbnail. You can watch another stream while broadcasting
+   your own. Stop broadcast ends your camera feed.
 
-For a viewer only, choose Discover and accept peers, then Start network node.
-If you see no peers, check for guest Wi-Fi isolation or firewall restrictions.
-In Network copy the broadcaster's Wi-Fi or Ethernet address. Paste it into
-Peer address on the other laptop and click Connect. A /ip4/127.0.0.1 address
-works only on the same machine. If the camera is busy, close other camera apps
-and click Refresh cameras. A 2D Test pattern also works without a camera.
+NETWORK
+Open Network to see how many other devices are connected. On three fully
+connected laptops each should see two devices. Run speed test estimates
+download, upload and response time to one connected device. Use a current
+build on both devices. You can run the test before starting a broadcast.
+The app prefers a local device. Tests use no credit. An internet test uses
+500 KB of each device's monthly data allowance.
 
-The Relay tab sets media bandwidth limits. An enabled relay can stay running
-when you exit the app. Network > Stop node explicitly stops the local node.
-Use Network > Send earnings to another device to move earned bytes at one
-publisher. Check the full destination ID shown on the receiving device.
-The lifetime total is cumulative. Increasing 50 MB to 75 MB sends 25 MB.
+If no devices appear, check local network access and guest Wi-Fi isolation.
+Open Network > Connect manually on both laptops. Copy a reachable address
+on one, paste it on the other and click Connect. The app remembers devices
+you add. An internet connection needs a reachable address. The app cannot
+open a port through a router for you.
+
+Use More options to change the nickname people can search for on your next
+broadcast. Disconnect stops watching, broadcasting and relaying on this
+computer. Reconnect starts discovery again.
+
+CREDIT AND RELAY
+Each new profile starts with 1 GB. LAN viewing is unlimited. Local delivery
+costs nothing, earns nothing and stays outside the monthly internet limit.
+A stream coming from the internet through a nearby relay still uses credit.
+The app prefers all-LAN paths, then compares measured delivery speeds.
+If a free route disappears, the app stops before spending anything. Reopen
+the broadcast to use a paid route. Earnings stay with the issuing publisher.
+Later earnings never refill the starter allowance on another publisher.
+
+The bottom bar shows live media upload and download rates. Switch Relay on
+there to forward video. Details shows usage and lets you adjust limits until
+restart. Enabling relay keeps the node running after you close the window.
 
 CLI
 Run ptvr --help from this directory (./ptvr on Linux, .\ptvr.exe in
 PowerShell). On macOS the CLI is inside PeerTubeVR.app/Contents/MacOS/.
+For a LAN-only selection use
+  ptvr watch STREAM_ID --max-spend 0B --yes
 A headless relay can run with
   peertubevr-node --init --lan --listen /ip4/0.0.0.0/udp/0/quic-v1
 This listens on all IPv4 interfaces. Use a trusted test network only.
@@ -56,8 +77,9 @@ This listens on all IPv4 interfaces. Use a trusted test network only.
 QUEST
 The debug APK targets Quest 3 and 3S. It requires a development headset and
 has not been tested on physical hardware. Start a desktop test broadcast
-in network mode or use Set up LAN webcam. Launch the viewer on the same LAN and choose a live stream.
-Selection authorizes up to 1 GB of test credit. Back or B stops playback.
+using Broadcast. Launch the viewer on the same LAN and select a live stream.
+LAN playback is free. Internet playback can spend up to 1 GB per selection.
+Back or B stops playback.
 The headset has its own identity. Never copy your desktop secret key to it.
 
 All builds are experimental. The macOS app is ad hoc signed. The Windows

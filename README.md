@@ -15,7 +15,7 @@ For packaging alone, run `./macos/build.sh`, then `python3 package.py`. Package 
 | Windows x64 | The same three names with .exe under `../.local-tools/wintargets/x86_64-pc-windows-gnu/release/` or `PTVR_WINDOWS` |
 | Quest | `../ptvr-quest/app/build/outputs/apk/debug/app-debug.apk` |
 
-The packaging driver runs on macOS because it verifies the app signature. A new build machine needs the four sibling directories and the toolchains. The local tools directory is generated outside Git. The first build used stable Rust 1.100.1 with aarch64-apple-darwin, aarch64-linux-android, x86_64-unknown-linux-gnu and x86_64-pc-windows-gnu targets, cargo-zigbuild 0.24.1 and Zig 0.13.0. Windows dlltool shims call `zig dlltool`. The Linux target requests glibc 2.28. Each app repo also has native build instructions. Use a separate trusted FFmpeg installation where broadcasting is needed.
+The packaging driver runs on macOS because it verifies the app signature. A new build machine needs the four sibling directories and the toolchains. The local tools directory is generated outside Git. The first build used stable Rust 1.100.1 with aarch64-apple-darwin, aarch64-linux-android, x86_64-unknown-linux-gnu and x86_64-pc-windows-gnu targets, cargo-zigbuild 0.24.1 and Zig 0.13.0. Windows dlltool shims call `zig dlltool`. The Linux target requests glibc 2.28. Each app repo also has native build instructions. Use a separate trusted FFmpeg installation for desktop viewing and broadcasting.
 
 ## Checks
 

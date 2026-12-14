@@ -20,8 +20,7 @@ APP = DIST / "PeerTubeVR.app"
 BINS = ["ptvr-desktop", "ptvr", "peertubevr-node"]
 NOTICES = {
     "START-HERE.txt": HERE / "START-HERE.txt",
-    "hls.js-NOTICE.txt": ROOT / "ptvr-node/vendor/hls/LICENSE",
-    "Apache-2.0.txt": ROOT / "ptvr-node/vendor/hls/LICENSE-APACHE",
+    "miniaudio-NOTICE.txt": ROOT / "ptvr-desktop/vendor/miniaudio/NOTICE.txt",
 }
 
 
@@ -65,7 +64,7 @@ def bundle(dest):
     for name, src in NOTICES.items():
         shutil.copyfile(src, dest / name)
     return [
-        (mac, "macOS", "Apple silicon", "Local signature · Demo tested", "ZIP"),
+        (mac, "macOS", "Apple silicon", "Local signature · Playback tested", "ZIP"),
         (win, "Windows", "x64", "Unsigned · Runtime untested", "ZIP"),
         (linux, "Linux", "x64 · glibc", "CLI tested · Desktop untested", "TAR.GZ"),
         (apk, "Meta Quest", "3 and 3S", "Debug build · Headset untested", "APK"),
